@@ -1,0 +1,577 @@
+/* src/pages/MyReports.css */
+:root {
+  --bg-main: #020617;
+  --bg-card: rgba(15, 23, 42, 0.96);
+  --accent: #22c55e;
+  --accent-alt: #06b6d4;
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+}
+
+/* Contenedor principal */
+
+.myreports-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 4rem 1.75rem 3rem;
+  background: radial-gradient(
+    circle at top,
+    #0f172a 0,
+    #020617 55%,
+    #000000 100%
+  );
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+.myreports-grid-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(15, 23, 42, 0.7) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(15, 23, 42, 0.7) 1px,
+      transparent 1px
+    );
+  background-size: 70px 70px;
+  opacity: 0.45;
+  mix-blend-mode: soft-light;
+}
+
+.myreports-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Header */
+
+.myreports-header {
+  margin-bottom: 1.8rem;
+}
+
+.myreports-header-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #a5b4fc;
+  background: radial-gradient(
+      circle at left,
+      rgba(34, 197, 94, 0.4),
+      transparent 60%
+    ),
+    rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(129, 140, 248, 0.5);
+}
+
+.myreports-header-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #22c55e, #16a34a);
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+}
+
+.myreports-title {
+  margin-top: 0.9rem;
+  font-size: clamp(2.1rem, 3vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f9fafb;
+}
+
+.myreports-subtitle {
+  margin-top: 0.7rem;
+  max-width: 640px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.myreports-subtitle strong {
+  color: var(--accent);
+}
+
+.myreports-user {
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  color: #9ca3af;
+}
+
+.myreports-user span {
+  color: #e5e7eb;
+  font-weight: 500;
+}
+
+.myreports-count {
+  margin-top: 0.4rem;
+  font-size: 0.86rem;
+  color: #9ca3af;
+}
+
+.myreports-count span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Leyenda de estatus */
+
+.myreports-legend {
+  margin-bottom: 1.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  background: radial-gradient(
+      circle at top right,
+      rgba(56, 189, 248, 0.2),
+      transparent 60%
+    ),
+    rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(30, 64, 175, 0.9);
+}
+
+.myreports-legend-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #9ca3af;
+  margin-bottom: 0.55rem;
+}
+
+.myreports-legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  max-width: 320px;
+}
+
+.legend-dot {
+  margin-top: 0.3rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(148, 163, 184, 0.8);
+}
+
+.legend-dot--pendiente {
+  background: #facc15;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.9);
+}
+
+.legend-dot--aprobado {
+  background: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+}
+
+.legend-dot--rechazado {
+  background: #f97373;
+  box-shadow: 0 0 10px rgba(248, 115, 115, 0.9);
+}
+
+.legend-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.legend-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.legend-desc {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+@media (max-width: 900px) {
+  .myreports-legend-items {
+    flex-direction: column;
+  }
+}
+
+
+/* Filtros */
+
+.myreports-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-bottom: 1.7rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  background: radial-gradient(
+      circle at top left,
+      rgba(34, 197, 94, 0.12),
+      transparent 55%
+    ),
+    rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(30, 64, 175, 0.8);
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.85);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 180px;
+  max-width: 260px;
+}
+
+.filter-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #9ca3af;
+}
+
+.filter-select {
+  height: 2.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.8);
+  background: rgba(15, 23, 42, 0.96);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  padding: 0 0.9rem;
+  outline: none;
+  appearance: none;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(15, 23, 42, 0.96),
+    rgba(15, 23, 42, 0.96)
+  );
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  transition:
+    border-color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    background 150ms ease-out,
+    transform 120ms ease-out;
+}
+
+.filter-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.7);
+  transform: translateY(-1px);
+}
+
+.filter-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Lista de reportes */
+
+.myreports-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+/* Tarjeta de reporte */
+
+.reporte-card {
+  position: relative;
+  padding: 1.25rem 1.5rem 1.1rem;
+  border-radius: 0.9rem;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(34, 197, 94, 0.14),
+      transparent 55%
+    ),
+    var(--bg-card);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.9);
+  overflow: hidden;
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out,
+    border-color 150ms ease-out;
+}
+
+.reporte-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 197, 94, 0.7);
+  box-shadow: 0 22px 45px rgba(15, 23, 42, 0.95);
+}
+
+.reporte-card-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    circle at top right,
+    rgba(6, 182, 212, 0.22),
+    transparent 65%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 180ms ease-out;
+}
+
+.reporte-card:hover .reporte-card-glow {
+  opacity: 1;
+}
+
+.reporte-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.reporte-title-block {
+  max-width: 70%;
+}
+
+.reporte-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.reporte-meta-text {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+/* Badges */
+
+.reporte-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e5e7eb;
+  white-space: nowrap;
+}
+
+/* Estado */
+
+.badge-estado--pendiente {
+  background: rgba(250, 204, 21, 0.16);
+  border-color: rgba(250, 204, 21, 0.8);
+  color: #facc15;
+}
+
+.badge-estado--aprobado {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.85);
+  color: #4ade80;
+}
+
+.badge-estado--rechazado {
+  background: rgba(248, 113, 113, 0.16);
+  border-color: rgba(248, 113, 113, 0.9);
+  color: #fecaca;
+}
+
+/* Nivel de riesgo */
+
+.badge-nivel {
+  font-weight: 600;
+}
+
+.badge-nivel--bajo {
+  background: rgba(34, 197, 94, 0.09);
+  border-color: rgba(34, 197, 94, 0.75);
+  color: #bbf7d0;
+}
+
+.badge-nivel--medio {
+  background: rgba(59, 130, 246, 0.11);
+  border-color: rgba(59, 130, 246, 0.8);
+  color: #93c5fd;
+}
+
+.badge-nivel--alto {
+  background: rgba(234, 179, 8, 0.2);
+  border-color: rgba(234, 179, 8, 0.95);
+  color: #fbbf24;
+}
+
+.badge-nivel--critico {
+  background: radial-gradient(
+    circle at top,
+    rgba(248, 113, 113, 0.3),
+    transparent 70%
+  );
+  border-color: rgba(248, 113, 113, 0.95);
+  color: #fecaca;
+  box-shadow: 0 0 12px rgba(248, 113, 113, 0.6);
+}
+
+/* Categoría */
+
+.badge-categoria {
+  border-style: dashed;
+  border-color: rgba(148, 163, 184, 0.8);
+  color: #cbd5f5;
+}
+
+/* Contenido de la tarjeta */
+
+.reporte-descripcion {
+  margin-top: 0.35rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.reporte-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: none;
+  margin-bottom: 0.75rem;
+}
+
+.reporte-link::after {
+  content: "↗";
+  font-size: 0.75rem;
+}
+
+.reporte-link:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+
+.reporte-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+  border-top: 1px solid rgba(30, 64, 175, 0.6);
+  padding-top: 0.6rem;
+  margin-top: 0.35rem;
+}
+
+.reporte-footer-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Estados (loading, error, vacío) */
+
+.myreports-status {
+  margin: 0.5rem 0 1.7rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px dashed rgba(148, 163, 184, 0.6);
+  background: rgba(15, 23, 42, 0.96);
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.myreports-status.error {
+  border-color: rgba(248, 113, 113, 0.85);
+  color: #fecaca;
+}
+
+.myreports-status.empty {
+  border-color: rgba(148, 163, 184, 0.7);
+  color: var(--text-muted);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .myreports-page {
+    padding: 4.5rem 1.1rem 2.4rem;
+  }
+
+  .myreports-filters {
+    padding: 0.8rem 0.85rem;
+  }
+
+  .filter-group {
+    min-width: 100%;
+  }
+
+  .reporte-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .reporte-title-block {
+    max-width: 100%;
+  }
+
+  .reporte-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .reporte-footer-text {
+    max-width: 100%;
+  }
+}
+
+
+/* Línea de estatus dentro de la card */
+
+.reporte-status-line {
+  margin-top: 0.25rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.reporte-status-line span {
+  font-weight: 600;
+}
+
+/* Colores según estado (coherentes con los badges) */
+
+.status-pendiente span {
+  color: #facc15;  /* amarillo */
+}
+
+.status-aprobado span {
+  color: #4ade80;  /* verde */
+}
+
+.status-rechazado span {
+  color: #fecaca;  /* rojito claro */
+}

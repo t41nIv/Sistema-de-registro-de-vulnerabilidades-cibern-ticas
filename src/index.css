@@ -1,0 +1,23 @@
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Que todo ocupe la pantalla */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Estilo base del body */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #020617; /* mismo tono oscuro que el Register */
+  color: #e5e7eb;
+}
