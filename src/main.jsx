@@ -6,8 +6,10 @@ import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/Sistema-de-registro-de-vulnerabilidades-cibern-ticas">
       <App />
     </BrowserRouter>
   </React.StrictMode>,
 );
+
+
