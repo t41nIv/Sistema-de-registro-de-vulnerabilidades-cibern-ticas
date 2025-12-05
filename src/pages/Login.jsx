@@ -1,4 +1,3 @@
-// src/pages/Login.jsx
 import { useState } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import bcrypt from 'bcryptjs';
@@ -61,7 +60,7 @@ function Login() {
       // Redirección según rol
       if (user.rol === 'admin') {
         // Dashboard admin (aprobación de reportes)
-        navigate('/admin', { replace: true });
+        navigate('/dashboard', { replace: true });
       } else {
         // Usuario normal → pantalla de reportes
         navigate('/listReportes', { replace: true });
